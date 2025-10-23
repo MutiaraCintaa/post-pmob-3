@@ -1,4 +1,4 @@
-package com.nane.postest3
+package com.example.postpmob3
 
 import android.content.Intent
 import android.graphics.Color
@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.postpmob3.databinding.ActivityMainBinding
-import com.nane.postest3.ResultActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,14 +30,14 @@ class MainActivity : AppCompatActivity() {
                 else -> "Belum dipilih"
             }
 
-// set warna background sesuai pilihan
+            // Ubah warna background radio group sesuai pilihan
             when (jenisKelamin) {
                 "Laki-laki" -> binding.rgGender.setBackgroundColor(Color.GRAY)
                 "Perempuan" -> binding.rgGender.setBackgroundColor(Color.MAGENTA)
                 else -> binding.rgGender.setBackgroundColor(Color.TRANSPARENT)
             }
 
-
+            // Validasi password
             if (kataSandi == konfirmasiSandi) {
                 val intent = Intent(this, ResultActivity::class.java).apply {
                     putExtra("namaLengkap", namaLengkap)
